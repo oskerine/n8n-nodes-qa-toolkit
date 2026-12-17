@@ -5,6 +5,14 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-17
+
+- Lock file synced so npm ci works on CI.
+- Repository links point to the oskerine organization.
+- Removed scaffold notes from the repository.
+- CI runs on Node.js 22 and 24.
+- Publish workflow: npm trusted publishing (OIDC) with provenance, npm >= 11.5.1, no npm token.
+
 ## [0.1.0] - 2026-12-17
 
 ### Added
@@ -16,5 +24,6 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Dependency-free core with pluggable registries for assertion types, diff strategies/comparators and generators.
 - Example workflows, unit tests, CI and provenance publishing workflow.
 
-[Unreleased]: https://github.com/oskerine/n8n-nodes-qa-toolkit/compare/0.1.0...HEAD
+[Unreleased]: https://github.com/oskerine/n8n-nodes-qa-toolkit/compare/0.1.1...HEAD
+[0.1.1]: https://github.com/oskerine/n8n-nodes-qa-toolkit/compare/0.1.0...0.1.1
 [0.1.0]: https://github.com/oskerine/n8n-nodes-qa-toolkit/releases/tag/0.1.0
