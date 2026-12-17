@@ -115,8 +115,7 @@ npx n8n execute --id=qaAssertExample1 --rawOutput
 
 - One topic per PR; include tests and docs. Run `npm test && npm run lint && npm run build`.
 - Use [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`...) and update `CHANGELOG.md` under *Unreleased*.
-- Never rename a parameter name or a registry id that has been released: it breaks saved workflows. Add a new node version instead
-  (see `.agents/versioning.md`).
+- Never rename a parameter name or a registry id that has been released: it breaks saved workflows. Add a new node version instead.
 
 ## Releases
 
