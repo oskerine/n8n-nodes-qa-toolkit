@@ -1,0 +1,475 @@
+{
+  "name": "Sign-up QA: response check, verification email and TestRail result",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "start"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "signupUrl",
+              "value": "https://staging.example.test/api/signup",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "testEmail",
+              "value": "=signup-{{ $now.toMillis() }}@YOUR_MAILOSAUR_SERVER.mailosaur.net",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "password",
+              "value": "Synthetic-Passw0rd!",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "runId",
+              "value": "YOUR_TESTRAIL_RUN_ID",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "caseId",
+              "value": "YOUR_TESTRAIL_CASE_ID",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "startedAt",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "a7",
+              "name": "startedAtMs",
+              "value": "={{ $now.toMillis() }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Test Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "id": "test-data"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Test Data').item.json.signupUrl }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ email: $('Test Data').item.json.testEmail, password: $('Test Data').item.json.password }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 15000
+        }
+      },
+      "name": "Sign-up request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "signup-request"
+    },
+    {
+      "parameters": {
+        "operation": "assert",
+        "onFailure": "route",
+        "assertions": {
+          "assertion": [
+            {
+              "type": "statusCode",
+              "label": "Sign-up returns 200 or 201",
+              "statusField": "statusCode",
+              "expectedStatus": "200,201"
+            }
+          ]
+        },
+        "options": {
+          "includePassed": false
+        }
+      },
+      "name": "Assert sign-up response",
+      "type": "n8n-nodes-qa-toolkit.qaAssert",
+      "typeVersion": 1,
+      "position": [
+        660,
+        0
+      ],
+      "id": "assert-signup-response"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "s1",
+              "name": "status",
+              "value": "failed",
+              "type": "string"
+            },
+            {
+              "id": "s2",
+              "name": "comment",
+              "value": "=Sign-up response check failed: {{ $json.qa.failures.join('; ') }}",
+              "type": "string"
+            },
+            {
+              "id": "s3",
+              "name": "runId",
+              "value": "={{ $('Test Data').item.json.runId }}",
+              "type": "string"
+            },
+            {
+              "id": "s4",
+              "name": "caseId",
+              "value": "={{ $('Test Data').item.json.caseId }}",
+              "type": "string"
+            },
+            {
+              "id": "s5",
+              "name": "elapsed",
+              "value": "={{ Math.max(1, Math.round(($now.toMillis() - $('Test Data').item.json.startedAtMs) / 1000)) + 's' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Result: response failed",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        220
+      ],
+      "id": "result-response-failed"
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "waitFor",
+        "inboxId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_INBOX_ID"
+        },
+        "criteria": {
+          "sentTo": "={{ $('Test Data').item.json.testEmail }}"
+        },
+        "timeout": 60,
+        "options": {
+          "receivedAfter": "={{ $('Test Data').item.json.startedAt }}",
+          "errorOnTimeout": false
+        }
+      },
+      "name": "Wait for verification email",
+      "type": "n8n-nodes-mailosaur.mailosaur",
+      "typeVersion": 1,
+      "position": [
+        880,
+        -100
+      ],
+      "id": "wait-for-email",
+      "credentials": {
+        "mailosaurApi": {
+          "name": "Mailosaur account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "assert",
+        "onFailure": "route",
+        "assertions": {
+          "assertion": [
+            {
+              "type": "jsonPath",
+              "label": "Verification email arrived",
+              "path": "found",
+              "operator": "equals",
+              "expectedValue": "true"
+            }
+          ]
+        },
+        "options": {
+          "includePassed": false
+        }
+      },
+      "name": "Assert email arrived",
+      "type": "n8n-nodes-qa-toolkit.qaAssert",
+      "typeVersion": 1,
+      "position": [
+        1100,
+        -100
+      ],
+      "id": "assert-email-arrived"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "s1",
+              "name": "status",
+              "value": "passed",
+              "type": "string"
+            },
+            {
+              "id": "s2",
+              "name": "comment",
+              "value": "=Sign-up returned 2xx and the verification email arrived for {{ $('Test Data').item.json.testEmail }} within 60 s.",
+              "type": "string"
+            },
+            {
+              "id": "s3",
+              "name": "runId",
+              "value": "={{ $('Test Data').item.json.runId }}",
+              "type": "string"
+            },
+            {
+              "id": "s4",
+              "name": "caseId",
+              "value": "={{ $('Test Data').item.json.caseId }}",
+              "type": "string"
+            },
+            {
+              "id": "s5",
+              "name": "elapsed",
+              "value": "={{ Math.max(1, Math.round(($now.toMillis() - $('Test Data').item.json.startedAtMs) / 1000)) + 's' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Result: passed",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1320,
+        -220
+      ],
+      "id": "result-passed"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "s1",
+              "name": "status",
+              "value": "failed",
+              "type": "string"
+            },
+            {
+              "id": "s2",
+              "name": "comment",
+              "value": "=Sign-up returned 2xx, but no verification email arrived for {{ $('Test Data').item.json.testEmail }} within 60 s.",
+              "type": "string"
+            },
+            {
+              "id": "s3",
+              "name": "runId",
+              "value": "={{ $('Test Data').item.json.runId }}",
+              "type": "string"
+            },
+            {
+              "id": "s4",
+              "name": "caseId",
+              "value": "={{ $('Test Data').item.json.caseId }}",
+              "type": "string"
+            },
+            {
+              "id": "s5",
+              "name": "elapsed",
+              "value": "={{ Math.max(1, Math.round(($now.toMillis() - $('Test Data').item.json.startedAtMs) / 1000)) + 's' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Result: email missing",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1320,
+        20
+      ],
+      "id": "result-email-missing"
+    },
+    {
+      "parameters": {
+        "resource": "result",
+        "operation": "addForCase",
+        "runId": "={{ $json.runId }}",
+        "caseId": "={{ $json.caseId }}",
+        "statusId": "={{ $json.status }}",
+        "additionalFields": {
+          "comment": "={{ $json.comment }}",
+          "elapsed": "={{ $json.elapsed }}"
+        }
+      },
+      "name": "Record result in TestRail",
+      "type": "n8n-nodes-testrail.testRail",
+      "typeVersion": 1,
+      "position": [
+        1540,
+        -100
+      ],
+      "id": "record-testrail-result",
+      "credentials": {
+        "testRailApi": {
+          "name": "TestRail account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Test Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Test Data": {
+      "main": [
+        [
+          {
+            "node": "Sign-up request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sign-up request": {
+      "main": [
+        [
+          {
+            "node": "Assert sign-up response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assert sign-up response": {
+      "main": [
+        [
+          {
+            "node": "Wait for verification email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Result: response failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Result: response failed": {
+      "main": [
+        [
+          {
+            "node": "Record result in TestRail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for verification email": {
+      "main": [
+        [
+          {
+            "node": "Assert email arrived",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assert email arrived": {
+      "main": [
+        [
+          {
+            "node": "Result: passed",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Result: email missing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Result: passed": {
+      "main": [
+        [
+          {
+            "node": "Record result in TestRail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Result: email missing": {
+      "main": [
+        [
+          {
+            "node": "Record result in TestRail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

@@ -154,8 +154,9 @@ Import any file from [`examples/`](examples) (**Workflows > Import from File**):
 | [`02-qa-diff-prod-vs-staging.json`](examples/02-qa-diff-prod-vs-staging.json) | Compare two responses with ignored paths, key-based array matching and numeric tolerance. |
 | [`03-qa-sla-monitor-alert.json`](examples/03-qa-sla-monitor-alert.json) | Probe three endpoints 5x each, route endpoints that break the SLA to an alert branch. |
 | [`04-qa-test-data-seeded-users.json`](examples/04-qa-test-data-seeded-users.json) | Generate 5 seeded users and validate them with QA Assert + JSON Schema. |
+| [`05-signup-e2e-test.json`](examples/05-signup-e2e-test.json) | Sign-up end-to-end test across all three Oskerine packages: check the sign-up response, wait for the email at the generated test address and record the outcome in TestRail. Covers the "HTTP 200 but no email" failure. Needs `n8n-nodes-mailosaur` and `n8n-nodes-testrail` installed too, and your own test stand, Mailosaur inbox and TestRail run/case IDs. |
 
-All four are executed against a real n8n instance before each release (see [CONTRIBUTING.md](CONTRIBUTING.md#end-to-end-check-in-a-real-n8n)).
+Examples 01–04 are executed against a real n8n instance before each release (see [CONTRIBUTING.md](CONTRIBUTING.md#end-to-end-check-in-a-real-n8n)). Example 05 combines all three Oskerine packages and depends on external test services.
 
 ## Roadmap
 
