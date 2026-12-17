@@ -187,6 +187,13 @@ New assertion types, diff rules and data generators are one file plus one line o
 The nodes don't read environment variables or files and don't call any service except the URLs you configure in QA SLA Monitor.
 To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
+## Related Oskerine packages
+
+Each package works on its own; together they cover a full sign-up test in an n8n workflow.
+
+- [n8n-nodes-mailosaur](https://github.com/oskerine/n8n-nodes-mailosaur) — wait for test emails and SMS, extract verification codes and magic links.
+- [n8n-nodes-testrail](https://github.com/oskerine/n8n-nodes-testrail) — create runs from CI and submit test results in bulk.
+
 ## License
 
 [MIT](LICENSE) © 2026 Al Tikhonou
