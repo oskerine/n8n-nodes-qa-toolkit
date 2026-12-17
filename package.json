@@ -3,7 +3,7 @@
 	"version": "0.1.0",
 	"description": "QA toolkit for n8n: assertions (status, latency, JSON path, JSON Schema), JSON diff, SLA/latency monitor and seedable test data generator",
 	"license": "MIT",
-	"homepage": "https://github.com/alxtikhonov/n8n-nodes-qa-toolkit#readme",
+	"homepage": "https://github.com/oskerine/n8n-nodes-qa-toolkit#readme",
 	"keywords": [
 		"n8n-community-node-package",
 		"n8n",
@@ -25,10 +25,10 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/alxtikhonov/n8n-nodes-qa-toolkit.git"
+		"url": "git+https://github.com/oskerine/n8n-nodes-qa-toolkit.git"
 	},
 	"bugs": {
-		"url": "https://github.com/alxtikhonov/n8n-nodes-qa-toolkit/issues"
+		"url": "https://github.com/oskerine/n8n-nodes-qa-toolkit/issues"
 	},
 	"scripts": {
 		"build": "n8n-node build",

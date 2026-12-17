@@ -16,5 +16,5 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Dependency-free core with pluggable registries for assertion types, diff strategies/comparators and generators.
 - Example workflows, unit tests, CI and provenance publishing workflow.
 
-[Unreleased]: https://github.com/alxtikhonov/n8n-nodes-qa-toolkit/compare/0.1.0...HEAD
-[0.1.0]: https://github.com/alxtikhonov/n8n-nodes-qa-toolkit/releases/tag/0.1.0
+[Unreleased]: https://github.com/oskerine/n8n-nodes-qa-toolkit/compare/0.1.0...HEAD
+[0.1.0]: https://github.com/oskerine/n8n-nodes-qa-toolkit/releases/tag/0.1.0

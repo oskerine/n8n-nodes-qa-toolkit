@@ -6,7 +6,7 @@ Thanks for helping! Bug reports, ideas, docs fixes and code are all welcome. By 
 ## Quick start
 
 ~~~bash
-git clone https://github.com/alxtikhonov/n8n-nodes-qa-toolkit.git
+git clone https://github.com/oskerine/n8n-nodes-qa-toolkit.git
 cd n8n-nodes-qa-toolkit
 npm ci
 npm test && npm run lint && npm run build

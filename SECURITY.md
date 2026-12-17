@@ -7,7 +7,7 @@ Only the latest released version of `n8n-nodes-qa-toolkit` receives security fix
 ## Reporting a vulnerability
 
 Please **do not** open a public issue. Use GitHub's
-[private vulnerability reporting](https://github.com/alxtikhonov/n8n-nodes-qa-toolkit/security/advisories/new)
+[private vulnerability reporting](https://github.com/oskerine/n8n-nodes-qa-toolkit/security/advisories/new)
 or email **alasdair.thichonov@outlook.com** with:
 
 - a description and impact,

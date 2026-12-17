@@ -1,6 +1,6 @@
 # n8n-nodes-qa-toolkit
 
-[![CI](https://github.com/alxtikhonov/n8n-nodes-qa-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/alxtikhonov/n8n-nodes-qa-toolkit/actions/workflows/ci.yml)
+[![CI](https://github.com/oskerine/n8n-nodes-qa-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/oskerine/n8n-nodes-qa-toolkit/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/n8n-nodes-qa-toolkit.svg)](https://www.npmjs.com/package/n8n-nodes-qa-toolkit)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
