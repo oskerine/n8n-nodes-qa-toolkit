@@ -1,0 +1,139 @@
+{
+  "id": "qaSlaExample0001",
+  "name": "QA Toolkit – SLA check with alert branch (QA SLA Monitor)",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "00000000-0000-4000-8000-000000000201",
+      "name": "Run Example",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "probe",
+        "endpoints": "JSONPlaceholder | https://jsonplaceholder.typicode.com/posts/1\nExample.com | https://example.com\nAlways 503 | https://httpbin.org/status/503",
+        "method": "GET",
+        "attempts": 5,
+        "expectedStatus": "2xx",
+        "availabilityTarget": 99,
+        "maxP95Ms": 2000,
+        "output": "endpoints",
+        "options": {
+          "timeoutMs": 10000
+        }
+      },
+      "id": "00000000-0000-4000-8000-000000000202",
+      "name": "QA SLA Monitor",
+      "type": "n8n-nodes-qa-toolkit.qaSlaMonitor",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "assert",
+        "onFailure": "route",
+        "assertions": {
+          "assertion": [
+            {
+              "type": "jsonPath",
+              "label": "SLA met",
+              "path": "slaMet",
+              "operator": "equals",
+              "expectedValue": "true"
+            }
+          ]
+        },
+        "options": {
+          "reportField": "",
+          "includePassed": true
+        }
+      },
+      "id": "00000000-0000-4000-8000-000000000203",
+      "name": "SLA Met?",
+      "type": "n8n-nodes-qa-toolkit.qaAssert",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "00000000-0000-4000-8000-000000000204",
+      "name": "Healthy",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        660,
+        -100
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "00000000-0000-4000-8000-000000000205",
+      "name": "Alert (send to Slack, email...)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        660,
+        100
+      ]
+    }
+  ],
+  "connections": {
+    "Run Example": {
+      "main": [
+        [
+          {
+            "node": "QA SLA Monitor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "QA SLA Monitor": {
+      "main": [
+        [
+          {
+            "node": "SLA Met?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SLA Met?": {
+      "main": [
+        [
+          {
+            "node": "Healthy",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Alert (send to Slack, email...)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

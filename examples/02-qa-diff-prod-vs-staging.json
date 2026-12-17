@@ -1,0 +1,87 @@
+{
+  "id": "qaDiffExample001",
+  "name": "QA Toolkit – Compare prod vs staging (QA Diff)",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "00000000-0000-4000-8000-000000000101",
+      "name": "Run Example",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"prod\": {\n    \"meta\": {\n      \"requestId\": \"a1\",\n      \"version\": \"2.3.0\"\n    },\n    \"total\": 3,\n    \"items\": [\n      {\n        \"id\": 1,\n        \"sku\": \"A-1\",\n        \"price\": 19.99,\n        \"updatedAt\": \"2026-12-01T10:00:00Z\"\n      },\n      {\n        \"id\": 2,\n        \"sku\": \"B-2\",\n        \"price\": 5,\n        \"updatedAt\": \"2026-12-01T10:00:00Z\"\n      },\n      {\n        \"id\": 3,\n        \"sku\": \"C-3\",\n        \"price\": 7.5,\n        \"updatedAt\": \"2026-12-01T10:00:00Z\"\n      }\n    ],\n    \"currency\": \"USD\"\n  },\n  \"staging\": {\n    \"meta\": {\n      \"requestId\": \"b2\",\n      \"version\": \"2.4.0-rc1\"\n    },\n    \"total\": 3,\n    \"items\": [\n      {\n        \"id\": 3,\n        \"sku\": \"C-3\",\n        \"price\": 7.5000001,\n        \"updatedAt\": \"2026-12-17T09:00:00Z\"\n      },\n      {\n        \"id\": 1,\n        \"sku\": \"A-1\",\n        \"price\": 21.99,\n        \"updatedAt\": \"2026-12-17T09:00:00Z\"\n      },\n      {\n        \"id\": 4,\n        \"sku\": \"D-4\",\n        \"price\": 1,\n        \"updatedAt\": \"2026-12-17T09:00:00Z\"\n      }\n    ],\n    \"currency\": \"USD\",\n    \"discount\": null\n  }\n}",
+        "options": {}
+      },
+      "id": "00000000-0000-4000-8000-000000000102",
+      "name": "Prod and Staging Responses",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "compare",
+        "left": "={{ $json.prod }}",
+        "right": "={{ $json.staging }}",
+        "arrayStrategy": "byKey",
+        "arrayKey": "id",
+        "options": {
+          "ignorePaths": "meta.requestId, items[*].updatedAt",
+          "comparators": [
+            "numericTolerance"
+          ],
+          "numericTolerance": 0.001,
+          "outputField": "diff"
+        }
+      },
+      "id": "00000000-0000-4000-8000-000000000103",
+      "name": "QA Diff",
+      "type": "n8n-nodes-qa-toolkit.qaDiff",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run Example": {
+      "main": [
+        [
+          {
+            "node": "Prod and Staging Responses",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prod and Staging Responses": {
+      "main": [
+        [
+          {
+            "node": "QA Diff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

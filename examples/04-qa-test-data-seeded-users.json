@@ -1,0 +1,132 @@
+{
+  "id": "qaTestDataExampl",
+  "name": "QA Toolkit – Seeded test users (QA Test Data)",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "00000000-0000-4000-8000-000000000301",
+      "name": "Run Example",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "generate",
+        "count": 5,
+        "seed": 42,
+        "fields": {
+          "field": [
+            {
+              "name": "id",
+              "generator": "uuid"
+            },
+            {
+              "name": "name",
+              "generator": "fullName"
+            },
+            {
+              "name": "email",
+              "generator": "email"
+            },
+            {
+              "name": "phone",
+              "generator": "phone"
+            },
+            {
+              "name": "card",
+              "generator": "creditCardNumber"
+            },
+            {
+              "name": "address",
+              "generator": "address"
+            },
+            {
+              "name": "createdAt",
+              "generator": "dateTime"
+            },
+            {
+              "name": "amount",
+              "generator": "amount"
+            }
+          ]
+        },
+        "options": {
+          "floatMin": 1,
+          "floatMax": 500,
+          "dateFrom": "2026-01-01",
+          "dateTo": "2026-12-31",
+          "includeMeta": true
+        }
+      },
+      "id": "00000000-0000-4000-8000-000000000302",
+      "name": "QA Test Data",
+      "type": "n8n-nodes-qa-toolkit.qaTestData",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "assert",
+        "onFailure": "stop",
+        "assertions": {
+          "assertion": [
+            {
+              "type": "jsonSchema",
+              "label": "Record schema",
+              "schemaTarget": "",
+              "schema": "{\n  \"type\": \"object\",\n  \"required\": [\n    \"id\",\n    \"name\",\n    \"email\",\n    \"card\",\n    \"address\",\n    \"createdAt\",\n    \"amount\"\n  ],\n  \"properties\": {\n    \"id\": {\n      \"type\": \"string\",\n      \"format\": \"uuid\"\n    },\n    \"email\": {\n      \"type\": \"string\",\n      \"format\": \"email\"\n    },\n    \"card\": {\n      \"type\": \"string\",\n      \"pattern\": \"^[0-9]{15,16}$\"\n    },\n    \"createdAt\": {\n      \"type\": \"string\",\n      \"format\": \"date-time\"\n    },\n    \"amount\": {\n      \"type\": \"number\",\n      \"minimum\": 1,\n      \"maximum\": 500\n    }\n  }\n}"
+            }
+          ]
+        },
+        "options": {
+          "includePassed": false
+        }
+      },
+      "id": "00000000-0000-4000-8000-000000000303",
+      "name": "Validate Generated Data",
+      "type": "n8n-nodes-qa-toolkit.qaAssert",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run Example": {
+      "main": [
+        [
+          {
+            "node": "QA Test Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "QA Test Data": {
+      "main": [
+        [
+          {
+            "node": "Validate Generated Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}
