@@ -45,6 +45,7 @@ Add one or more assertions. Every incoming item is checked against all of them.
 | Response Time | field (default `latencyMs`), max ms | fail when `latencyMs > 800` |
 | JSON Path | path, operator, expected value | `body.data[0].id` equals `42`; `headers["content-type"]` contains `json`; `body.email` matches `/^[^@]+@example\.com$/i` |
 | JSON Schema | path to validate (empty = whole item), schema | draft-07 / 2020-12 subset, see below |
+| Text Match | field (default `body`), mode (`contains` or `regex`), expected text | `body.raw` contains `insufficient funds`; `body.message` matches `/error\s+code/i` |
 
 JSON Path operators: Equals, Does Not Equal, Contains, Does Not Contain, Exists, Does Not Exist, Matches Regex,
 Greater/Less Than (or Equal), Is Type (`string`, `number`, `integer`, `boolean`, `object`, `array`, `null`),
@@ -166,7 +167,7 @@ Ideas and contributions are welcome, open an issue to discuss:
 - **QA Contract**: validate responses against an OpenAPI 3 document (status, headers, body schema per operation).
 - **QA SSL & DNS Monitor**: certificate expiry, chain and hostname checks; DNS record assertions.
 - **QA Load**: small concurrent load tests (RPS, concurrency, ramp-up) with the same latency statistics.
-- More assertion types: header assertions, XML/HTML (XPath/CSS selector), text body regex, array "every/some" checks.
+- More assertion types: header assertions, XML/HTML (XPath/CSS selector), array "every/some" checks.
 - QA Diff: Equal / Different outputs; text and line diff mode.
 - More generators and locales; CSV/JSON export of generated datasets.
 

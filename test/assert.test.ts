@@ -136,9 +136,71 @@ describe('runAssertions', () => {
 			'responseTime',
 			'jsonPath',
 			'jsonSchema',
+			'textMatch',
 		]);
 		expect(() => assertionRegistry.register({ ...assertionRegistry.get('jsonPath') })).toThrow(
 			/already registered/,
 		);
+	});
+
+	it('matches text with contains and regex modes', () => {
+		const data = { body: { raw: 'Error: Insufficient funds', message: 'ok' } };
+		const ok = runAssertions(data, [
+			{
+				type: 'textMatch',
+				params: { textField: 'body.raw', matchMode: 'contains', expectedText: 'Insufficient' },
+			},
+			{
+				type: 'textMatch',
+				params: {
+					textField: 'body.raw',
+					matchMode: 'regex',
+					expectedText: '/insufficient\\s+funds/i',
+				},
+			},
+		]);
+		expect(ok.passed).toBe(true);
+		expect(ok.passedCount).toBe(2);
+
+		const bad = runAssertions(data, [
+			{
+				type: 'textMatch',
+				params: { textField: 'body.raw', matchMode: 'contains', expectedText: 'declined' },
+			},
+			{
+				type: 'textMatch',
+				params: { textField: 'body.raw', matchMode: 'regex', expectedText: '^Success' },
+			},
+		]);
+		expect(bad.passed).toBe(false);
+		expect(bad.failures[0]).toContain('Expected text in "body.raw" to contain "declined"');
+	});
+
+	it('reports missing, non-string and invalid text inputs', () => {
+		const missing = runAssertions(
+			{ body: {} },
+			[{ type: 'textMatch', params: { textField: 'body.raw', expectedText: 'x' } }],
+		);
+		expect(missing.results[0].message).toContain('was not found');
+		const nonString = runAssertions(
+			{ body: { raw: {} } },
+			[{ type: 'textMatch', params: { textField: 'body.raw', expectedText: 'x' } }],
+		);
+		expect(nonString.results[0].message).toContain('not a string');
+		const invalid = runAssertions(
+			{ body: { raw: 'abc' } },
+			[
+				{
+					type: 'textMatch',
+					params: { textField: 'body.raw', matchMode: 'regex', expectedText: '[' },
+				},
+			],
+		);
+		expect(invalid.results[0].message).toContain('Invalid regular expression');
+		const empty = runAssertions(
+			{ body: { raw: 'abc' } },
+			[{ type: 'textMatch', params: { textField: 'body.raw', expectedText: '' } }],
+		);
+		expect(empty.results[0].message).toContain('Expected Text is empty');
 	});
 });

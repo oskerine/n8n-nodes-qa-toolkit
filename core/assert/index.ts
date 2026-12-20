@@ -3,6 +3,7 @@ import { jsonPathAssertion } from './assertions/jsonPath';
 import { jsonSchemaAssertion } from './assertions/jsonSchema';
 import { responseTimeAssertion } from './assertions/responseTime';
 import { statusCodeAssertion } from './assertions/statusCode';
+import { textMatchAssertion } from './assertions/textMatch';
 import type {
 	AssertionConfig,
 	AssertionDefinition,
@@ -18,6 +19,7 @@ export const assertionRegistry = new Registry<AssertionDefinition>('assertion ty
 	responseTimeAssertion,
 	jsonPathAssertion,
 	jsonSchemaAssertion,
+	textMatchAssertion,
 ]);
 
 export function runAssertions(

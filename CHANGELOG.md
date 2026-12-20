@@ -5,6 +5,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- **QA Assert / Text Match**: a new assertion type for text bodies with `contains` and regular-expression matching, JSON path targeting, and clear failures for missing fields, non-strings, empty input and invalid regexes.
+
 ## [0.1.1] - 2026-12-17
 
 - Lock file synced so npm ci works on CI.
