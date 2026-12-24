@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-qa-toolkit",
-	"version": "0.1.1",
+	"version": "0.2.0",
 	"description": "QA toolkit for n8n: assertions (status, latency, JSON path, JSON Schema), JSON diff, SLA/latency monitor and seedable test data generator",
 	"license": "MIT",
 	"homepage": "https://github.com/oskerine/n8n-nodes-qa-toolkit#readme",

@@ -5,6 +5,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-24
+
 - **QA Assert / Text Match**: a new assertion type for text bodies with `contains` and regular-expression matching, JSON path targeting, and clear failures for missing fields, non-strings, empty input and invalid regexes.
 
 ## [0.1.1] - 2026-12-17
@@ -26,6 +28,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Dependency-free core with pluggable registries for assertion types, diff strategies/comparators and generators.
 - Example workflows, unit tests, CI and provenance publishing workflow.
 
-[Unreleased]: https://github.com/oskerine/n8n-nodes-qa-toolkit/compare/0.1.1...HEAD
+[Unreleased]: https://github.com/oskerine/n8n-nodes-qa-toolkit/compare/0.2.0...HEAD
+[0.2.0]: https://github.com/oskerine/n8n-nodes-qa-toolkit/compare/0.1.1...0.2.0
 [0.1.1]: https://github.com/oskerine/n8n-nodes-qa-toolkit/compare/0.1.0...0.1.1
 [0.1.0]: https://github.com/oskerine/n8n-nodes-qa-toolkit/releases/tag/0.1.0
